@@ -43,11 +43,14 @@
 
 
     <div class="protector bg_black bg_opacity_70">
-        <center class="protector-centrado bg_white p_20 rounded box_shadow_dark" id="sello">
-            <h3 class="font_paris m_0">Bienvenidos a la invitación de</h3>
-            <h3 class="font_paris m_0 fspx_30">Mariana Regina Rodríguez Ruvalcaba</h3>
-        </center>
+        <div id="libro">
+           <div id="pagina-izq"></div>
+           <div id="pagina-der"></div>
+           <img src="sello.png" id="sello" class="animate__animated animate__pulse animate__infinite">
+        </div>
     </div>
+
+
 
 
 
@@ -113,22 +116,25 @@
 
 
 
-            <!--<a class="pst_absolute hpx_150 w_100" style="bottom: 46.5%;                " 
-            href="https://maps.app.goo.gl/eLM6ytezYBkuMrJN6"  target="_blank"></a>
+            <a class="pst_absolute hpx_150 w_100" style="bottom: 48.5%;                " 
+            href="https://maps.app.goo.gl/UcmKHHezzYtphvFY9"  target="_blank"></a>
 
 
             
-            <a class="pst_absolute hpx_150 w_100" style="bottom: 43.5%;                " 
-            href="https://maps.app.goo.gl/5moFWhY4t2AneKs3A"  target="_blank"></a>
+            <a class="pst_absolute hpx_150 w_100" style="bottom: 42.5%;                 " 
+            href="https://maps.app.goo.gl/HTd9KpQ18VFbhZrF8"  target="_blank"></a>
 
 
 
    
 
 
-            <a class="pst_absolute hpx_150 w_100" style="bottom: 11.8%;                  " 
-            href="https://api.whatsapp.com/send?phone=+5216692233497&text=Hola,%20confirmo%20mi%20asistencia%20a%20tu%20evento"  target="_blank"></a>-->
-   
+            <a class="pst_absolute hpx_150 w_100" style="bottom: 11.5%;                   " 
+            href="https://api.whatsapp.com/send?phone=+5214494253880&text=Hola,%20confirmo%20mi%20asistencia%20a%20tu%20evento"  target="_blank"></a>
+            
+ 
+
+
 
 
 
@@ -206,7 +212,7 @@ audio.volume = 0.5;
 
 
 
-var targetDate = new Date("Nov 20, 2026 20:00:00").getTime();
+var targetDate = new Date("May 22, 2027 20:00:00").getTime();
 var countdownTimer = countdown(
     targetDate,
     function(ts) {
@@ -288,23 +294,35 @@ $('.flexslider').flexslider({
 */
 
 
+
+
 document.getElementById("sello").addEventListener("click", function() {
 
-    //audio.play();
+    let paginaIzq = document.getElementById('pagina-izq');
+    let paginaDer = document.getElementById('pagina-der');
+    paginaIzq.style.transform = 'rotateY(-90deg)';
+    paginaDer.style.transform = 'rotateY(90deg)';
+    document.getElementById("sello").classList.remove("animate__infinite","animate__pulse");
+    document.getElementById("sello").classList.add("animate__animated", "animate__fadeOut");
+    
+    
+    $(window).scrollTop(0);
 
-    $('body').css('overflow-y', 'auto');
-    document.querySelector(".protector").style.display = "none";
 
-    $('#sound').find('img').attr('src', 'sound.svg');
-    muted = !muted;
+    setTimeout(() => {
+        document.querySelector(".protector").style.display = "none";
+        $('body').css('overflow-y', 'auto');
+    }, 800);
 
-    //$(window).scrollTop(0);
-
+    audio.play();
+    $('#sound').find('img').attr('src','sound.svg');
 
 });
 
 
-//$(window).scrollTop(0);
+
+
+$(window).scrollTop(0);
 
 
 
