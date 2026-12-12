@@ -12,6 +12,15 @@
     font-weight: normal;
     font-style: normal;
 }
+
+@font-face {
+    font-family: 'vena';
+    src: url('vena.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+
 @font-face {
     font-family: 'bo';
     src: url('bo.ttf') format('truetype');
@@ -145,6 +154,12 @@
 .font_temp {
     font-family: "temp";
 }
+
+.font_vena {
+    font-family: "vena";
+}
+
+
 .font_love {
     font-family: "love";
 }
